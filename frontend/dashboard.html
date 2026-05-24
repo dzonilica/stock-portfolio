@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Portfolio — Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dashboard-page">
+  <header class="topbar">
+    <div class="logo">📈 Stock Portfolio</div>
+    <div class="user-info">
+      <span id="user-email">—</span>
+      <button id="logout-btn" class="btn-ghost">Odjava</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <section class="summary">
+      <div class="card stat">
+        <h3>Ukupna vrednost</h3>
+        <p id="total-value" class="big">$0.00</p>
+      </div>
+      <div class="card stat">
+        <h3>Cash balans</h3>
+        <p id="cash-balance" class="big">$0.00</p>
+      </div>
+      <div class="card stat">
+        <h3>Vrednost akcija</h3>
+        <p id="stocks-value" class="big">$0.00</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Tržište</h2>
+        <div class="card-header-actions">
+          <span id="watchlist-updated" class="muted">—</span>
+          <button id="refresh-watchlist" class="btn-ghost">↻ Osveži</button>
+        </div>
+      </div>
+      <div id="watchlist-container">
+        <p class="empty">Učitavanje tržišta...</p>
+      </div>
+      <p class="muted small" style="margin-top: 10px;">
+        Klikni red da odabereš akciju za trgovanje. Cene se keširaju 30 minuta na serveru (Finnhub free tier dozvoljava 60 poziva u minuti).
+        <br>
+        <strong>Promena</strong> pokazuje razliku trenutne cene u odnosu na zatvaranje prethodnog trgovačkog dana, ne za 24h.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Provera cene akcije</h2>
+      <form id="quote-form" class="inline-form">
+        <input type="text" id="quote-symbol" placeholder="npr. AAPL, TSLA, MSFT" required />
+        <button type="submit" class="btn-primary">Provеri cenu</button>
+      </form>
+      <div id="quote-result" class="quote-result"></div>
+    </section>
+
+    <section class="card">
+      <h2>Trguj</h2>
+      <form id="trade-form" class="inline-form">
+        <input type="text" id="trade-symbol" placeholder="Simbol (AAPL)" required />
+        <input type="number" id="trade-quantity" placeholder="Količina" min="1" required />
+        <button type="button" id="buy-btn" class="btn-success">Kupi</button>
+        <button type="button" id="sell-btn" class="btn-danger">Prodaj</button>
+      </form>
+      <div id="trade-message" class="message"></div>
+    </section>
+
+    <section class="card">
+      <h2>Moje pozicije</h2>
+      <div id="positions-container">
+        <p class="empty">Učitavanje...</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>initDashboard();</script>
+</body>
+</html>

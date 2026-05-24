@@ -1,0 +1,40 @@
+# Зависности
+node_modules/
+
+# Околина (тајни кључеви, никад не push-уј)
+.env
+.env.local
+.env.*.local
+
+# SQLite база (садржи хешеве лозинки корисника)
+*.db
+*.db-wal
+*.db-shm
+
+# Логови
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE и едитори
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ОС системски фајлови
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Билд излази (за случај да касније додаш билд процес)
+dist/
+build/
+out/
+
+# Кеш
+.cache/
+.parcel-cache/
+.next/
