@@ -550,13 +550,6 @@ tbody tr:last-child td { border-bottom: none; }
 }
 
 @media (max-width: 768px) {
-  .actions-col, .actions-cell {
-    width: auto;
-  }
-  .actions-cell {
-    justify-content: flex-start;
-    flex-wrap: wrap;
-  }
   .summary {
     grid-template-columns: 1fr;
   }
@@ -568,5 +561,152 @@ tbody tr:last-child td { border-bottom: none; }
   }
   .auth-container {
     padding: 32px 22px;
+  }
+}
+
+/* ======= MOBILNA OPTIMIZACIJA ≤640px ======= */
+@media (max-width: 640px) {
+  .topbar {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .logo {
+    font-size: 16px;
+  }
+  #user-email {
+    display: none;
+  }
+  .user-info {
+    gap: 8px;
+  }
+  .btn-ghost {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .dashboard {
+    padding: 16px 12px 32px;
+    gap: 14px;
+  }
+  .card {
+    padding: 18px 16px;
+    border-radius: 12px;
+  }
+  .card h2 {
+    font-size: 16px;
+    margin-bottom: 14px;
+  }
+  .stat .big {
+    font-size: 24px;
+  }
+
+  /* Forme: input pun width, dugmad u redu */
+  .inline-form {
+    gap: 8px;
+  }
+  .inline-form input {
+    flex: 1 1 100%;
+    min-width: 0;
+    padding: 14px;
+    font-size: 16px; /* sprečava iOS zoom */
+  }
+  .inline-form button {
+    flex: 1;
+    padding: 14px 16px;
+    font-size: 14px;
+  }
+
+  /* Tabele → kartice */
+  table, thead, tbody, tr, td {
+    display: block;
+    width: 100%;
+  }
+  thead {
+    display: none;
+  }
+  tbody tr {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  tbody tr:last-child {
+    margin-bottom: 0;
+  }
+  tbody td {
+    border-bottom: 1px solid var(--border);
+    padding: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    text-align: right;
+    font-size: 14px;
+  }
+  tbody td:last-child {
+    border-bottom: none;
+  }
+  tbody td::before {
+    content: attr(data-label);
+    color: var(--text-muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-weight: 600;
+    text-align: left;
+    flex-shrink: 0;
+  }
+  td.num {
+    text-align: right;
+  }
+
+  /* Watchlist red — i dalje klikabilan */
+  .watchlist-row {
+    cursor: pointer;
+  }
+  .watchlist-row td strong {
+    font-size: 16px;
+  }
+
+  /* Akcije u poziciji: input + dugmad u svoj red, full width */
+  .actions-cell {
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+    padding-top: 12px !important;
+  }
+  .actions-cell::before {
+    display: none;
+  }
+  .actions-cell .qty-input {
+    width: 100%;
+    padding: 12px 8px;
+    font-size: 16px;
+  }
+  .actions-cell .btn-sm {
+    padding: 12px 8px !important;
+    font-size: 13px !important;
+  }
+
+  /* Quote rezultat */
+  .quote-result {
+    padding: 16px;
+  }
+  .quote-result .symbol {
+    font-size: 20px;
+  }
+  .quote-result .price {
+    font-size: 26px;
+  }
+
+  /* Card header se stack-uje */
+  .card-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .card-header-actions {
+    justify-content: space-between;
   }
 }

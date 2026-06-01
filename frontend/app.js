@@ -224,10 +224,10 @@ function renderWatchlist(stocks) {
     const sign = s.change >= 0 ? '+' : '';
     html += `
       <tr class="watchlist-row" data-symbol="${s.symbol}">
-        <td><strong>${s.symbol}</strong>${s.stale ? ' <span class="badge">keš</span>' : ''}</td>
-        <td class="num">${formatMoney(s.price)}</td>
-        <td class="num ${cls}">${sign}${s.change.toFixed(2)}</td>
-        <td class="num ${cls}">${sign}${s.changePercent}</td>
+        <td data-label="Simbol"><strong>${s.symbol}</strong>${s.stale ? ' <span class="badge">keš</span>' : ''}</td>
+        <td class="num" data-label="Cena">${formatMoney(s.price)}</td>
+        <td class="num ${cls}" data-label="Promena">${sign}${s.change.toFixed(2)}</td>
+        <td class="num ${cls}" data-label="%">${sign}${s.changePercent}</td>
       </tr>
     `;
   }
@@ -305,11 +305,11 @@ async function loadPortfolio() {
     for (const pos of p.positions) {
       html += `
         <tr>
-          <td><strong>${pos.symbol}</strong></td>
-          <td class="num">${pos.quantity}</td>
-          <td class="num">${formatMoney(pos.avgBuyPrice)}</td>
-          <td class="num">${formatMoney(pos.totalValue)}</td>
-          <td class="actions-cell">
+          <td data-label="Simbol"><strong>${pos.symbol}</strong></td>
+          <td class="num" data-label="Količina">${pos.quantity}</td>
+          <td class="num" data-label="Prosečna cena">${formatMoney(pos.avgBuyPrice)}</td>
+          <td class="num" data-label="Ukupna vrednost">${formatMoney(pos.totalValue)}</td>
+          <td class="actions-cell" data-label="Akcije">
             <input type="number" class="qty-input" min="1" max="${pos.quantity}" value="1" data-symbol="${pos.symbol}" />
             <button class="btn-success btn-sm" data-action="buy" data-symbol="${pos.symbol}">Kupi</button>
             <button class="btn-danger btn-sm" data-action="sell" data-symbol="${pos.symbol}">Prodaj</button>
