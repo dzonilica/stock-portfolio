@@ -1,8 +1,7 @@
 # Зависности
 node_modules/
 
-# Околина (тајни кључеви, никад не push-уј)
-.env
+# Околина
 .env.local
 .env.*.local
 
